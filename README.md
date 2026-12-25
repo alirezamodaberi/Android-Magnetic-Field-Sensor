@@ -8,7 +8,7 @@ The application reads magnetic field components along the three axes (X, Y, and 
 
 ## Application Preview
 
-![app App](app.png)
+![app App](app.PNG)
 *Figure 1: Tesla – Magnetic Field Detector application interface.*
 
 ## Features
