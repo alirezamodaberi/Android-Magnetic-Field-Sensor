@@ -1,0 +1,51 @@
+﻿Build1=Default,b4a.example
+File1=a.bal
+FileGroup1=Default Group
+Group=Default Group
+Library1=core
+Library2=phone
+Library3=javaobject
+ManifestCode='This code will be applied to the manifest file during compilation.~\n~'You do not need to modify it in most cases.~\n~'See this link for for more information: https://www.b4x.com/forum/showthread.php?p=78136~\n~AddManifestText(~\n~<uses-sdk android:minSdkVersion="5" android:targetSdkVersion="26"/>~\n~<supports-screens android:largeScreens="true" ~\n~    android:normalScreens="true" ~\n~    android:smallScreens="true" ~\n~    android:anyDensity="true"/>)~\n~SetApplicationAttribute(android:icon, "@drawable/icon")~\n~SetApplicationAttribute(android:label, "$LABEL$")~\n~CreateResourceFromFile(Macro, Themes.DarkTheme)~\n~'End of default text.~\n~
+Module1=Starter
+NumberOfFiles=1
+NumberOfLibraries=3
+NumberOfModules=1
+Version=13.5
+@EndOfDesignText@
+Sub Process_Globals
+	Dim t As PhoneSensors
+End Sub
+
+Sub Globals
+	Private Label1 As Label
+End Sub
+
+Sub Activity_Create(FirstTime As Boolean)
+	Activity.LoadLayout("a")
+    
+	t.Initialize(t.TYPE_MAGNETIC_FIELD)
+	t.StartListening("ps")
+End Sub
+
+Sub ps_SensorChanged(Values() As Float)
+	Dim x As Float = Values(0)
+	Dim y As Float = Values(1)
+	Dim z As Float = Values(2)
+	Dim all As Float
+	all = Sqrt(x * x + y * y + z * z)
+    
+	Dim xs As String = NumberFormat(x, 1, 2)
+	Dim ys As String = NumberFormat(y, 1, 2)
+	Dim zs As String = NumberFormat(z, 1, 2)
+	Dim ss As String = NumberFormat(all, 1, 2)
+    
+	Label1.Text = "X = " & xs & CRLF & _
+                  "Y = " & ys & CRLF & _
+                  "Z = " & zs & CRLF & _
+                  "all = " & ss
+End Sub
+
+
+Sub Activity_Pause(UserClosed As Boolean)
+	t.StopListening
+End Sub
