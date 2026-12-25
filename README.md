@@ -81,14 +81,10 @@ Android-Magnetic-Field-Detector/
 - The application does not perform sensor calibration.
 - This application is intended for educational and experimental purposes, not as a certified scientific measuring instrument.
 
-## Author
-
-**Alireza Modaberi**
-
-Electronics | Robotics | Embedded Systems | Android Development
-
-[GitHub Profile](https://github.com/alirezamodaberi)
-
 ## License
 
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+This project is licensed under the MIT License — see [LICENSE](LICENSE).
+
+## Author
+
+- Alireza Modaberi — [GitHub Profile](https://github.com/alirezamodaberi)
